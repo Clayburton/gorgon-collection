@@ -8,7 +8,7 @@ import PHOTOS from './photos.js?v=4';   // bump when photos.js is regenerated
 
 const PIECE = {
   file: '../assets/southern.glb', assetV: 6,
-  cartUrl: 'https://clayandkelsy.com/cart/?add-to-cart=6371',   // WooCommerce product 6371
+  cartUrl: 'https://www.etsy.com/listing/4537516235',   // Etsy (CKD sells on Etsy only since 2026-12-10)
 
   /* Physical size — measured from the print file. Small objects live or die
      on this: without it people either don't buy, or buy and are disappointed. */
@@ -21,22 +21,17 @@ const PIECE = {
      trigger MUST be a grouped product. Tier discount is automatic in the cart
      (WooCommerce → Discount Rules → "CKDesign — Collection Tiers").
      Cloning this page for another piece is a data edit: swap these two blocks. */
-  set: { name: 'Gorgon Collection', count: 'four', was: '$174', now: '$130.50', off: '25%',
-         cart: 'https://clayandkelsy.com/cart/?add-to-cart=2652' +
-               '&quantity[6379]=1&quantity[6385]=1&quantity[6393]=1&quantity[6371]=1' },
+  set: null,
   siblings: [
-    { name: 'Medusa, Calabria Italy', date: '2nd–1st BCE', price: '$45',
+    { name: 'Medusa, Calabria Italy', date: '2nd–1st BCE',
       thumb: '../assets/thumbs/calabria.webp?v=3',
-      url:  'https://clayandkelsy.com/medusa-calabria-italy/',
-      cart: 'https://clayandkelsy.com/cart/?add-to-cart=6379' },
-    { name: 'Medusa, Baroque Europe', date: '17th Century', price: '$45',
+      url:  'https://clayandkelsy.com/medusa-calabria-italy/' },
+    { name: 'Medusa, Baroque Europe', date: '17th Century',
       thumb: '../assets/thumbs/baroque.webp?v=3',
-      url:  'https://clayandkelsy.com/medusa-baroque-europe/',
-      cart: 'https://clayandkelsy.com/cart/?add-to-cart=6385' },
-    { name: 'Winged Medusa, Egypt', date: '332–250 BCE', price: '$42',
+      url:  'https://clayandkelsy.com/medusa-baroque-europe/' },
+    { name: 'Winged Medusa, Egypt', date: '332–250 BCE',
       thumb: '../assets/thumbs/winged.webp?v=3',
-      url:  'https://clayandkelsy.com/medusa-winged-egypt/',
-      cart: 'https://clayandkelsy.com/cart/?add-to-cart=6393' },
+      url:  'https://clayandkelsy.com/medusa-winged-egypt/' },
   ],
 };
 
@@ -150,9 +145,8 @@ if (slotEl && PHOTOS && PHOTOS.length) {
       </a>
       <div class="c-meta">
         <a class="c-name" href="${s.url}" target="_top">${s.name}</a>
-        <p class="c-sub mono">${s.date}<span class="c-pr">${s.price}</span></p>
+        <p class="c-sub mono">${s.date}</p>
       </div>
-      <a class="c-add mono" href="${s.cart}" target="_top">[ add ]</a>
     </article>`).join('');
 
   // a 2-piece room must not sit in a 3-column grid with a hole in it

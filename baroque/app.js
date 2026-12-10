@@ -8,7 +8,7 @@ import PHOTOS from './photos.js?v=4';
 
 const PIECE = {
   file: '../assets/baroque.glb', assetV: 6,
-  cartUrl: 'https://clayandkelsy.com/cart/?add-to-cart=6385',   // WooCommerce product 6385
+  cartUrl: 'https://www.etsy.com/listing/4537538580',   // Etsy (CKD sells on Etsy only since 2026-12-10)
 
   /* Physical size — measured from the print file (Gorgon STL/Medusa Baroque
      Europe.stl). Small objects live or die on this: without it people either
@@ -28,22 +28,17 @@ const PIECE = {
      added — verified: this link yields exactly the 4 Gorgons at $130.50).
      The trigger MUST be a grouped product; pointing it at a simple product
      makes Woo ignore the list and add only that one item. */
-  set: { name: 'Gorgon Collection', count: 'four', was: '$174', now: '$130.50', off: '25%',
-         cart: 'https://clayandkelsy.com/cart/?add-to-cart=2652' +
-               '&quantity[6379]=1&quantity[6385]=1&quantity[6393]=1&quantity[6371]=1' },
+  set: null,
   siblings: [
-    { name: 'Medusa, Calabria Italy', date: '2nd–1st BCE', price: '$45',
+    { name: 'Medusa, Calabria Italy', date: '2nd–1st BCE',
       thumb: '../assets/thumbs/calabria.webp?v=3',
-      url:  'https://clayandkelsy.com/medusa-calabria-italy/',
-      cart: 'https://clayandkelsy.com/cart/?add-to-cart=6379' },
-    { name: 'Winged Medusa, Egypt', date: '332–250 BCE', price: '$42',
+      url:  'https://clayandkelsy.com/medusa-calabria-italy/' },
+    { name: 'Winged Medusa, Egypt', date: '332–250 BCE',
       thumb: '../assets/thumbs/winged.webp?v=3',
-      url:  'https://clayandkelsy.com/medusa-winged-egypt/',
-      cart: 'https://clayandkelsy.com/cart/?add-to-cart=6393' },
-    { name: 'Medusa, Southern Italy', date: '500 BCE', price: '$42',
+      url:  'https://clayandkelsy.com/medusa-winged-egypt/' },
+    { name: 'Medusa, Southern Italy', date: '500 BCE',
       thumb: '../assets/thumbs/southern.webp?v=3',
-      url:  'https://clayandkelsy.com/medusa-southern-italy/',
-      cart: 'https://clayandkelsy.com/cart/?add-to-cart=6371' },
+      url:  'https://clayandkelsy.com/medusa-southern-italy/' },
   ],
 };
 
@@ -158,9 +153,8 @@ if (slotEl && PHOTOS && PHOTOS.length) {
       </a>
       <div class="c-meta">
         <a class="c-name" href="${s.url}" target="_top">${s.name}</a>
-        <p class="c-sub mono">${s.date}<span class="c-pr">${s.price}</span></p>
+        <p class="c-sub mono">${s.date}</p>
       </div>
-      <a class="c-add mono" href="${s.cart}" target="_top">[ add ]</a>
     </article>`).join('');
 
   // a 2-piece room must not sit in a 3-column grid with a hole in it

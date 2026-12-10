@@ -9,7 +9,7 @@ import PHOTOS from './photos.js?v=4';
 const PIECE = {
   file: '../assets/grain.glb', assetV: 1,
   flip: true,   // same 180° flip the collection room applies — scan is upside-down
-  cartUrl: 'https://clayandkelsy.com/cart/?add-to-cart=6410',   // WooCommerce product 6410
+  cartUrl: 'https://www.etsy.com/listing/4537957278',   // Etsy (CKD sells on Etsy only since 2026-12-10)
 
   /* Physical size — measured from the print file. Small objects live or die
      on this: without it people either don't buy, or buy and are disappointed. */
@@ -22,18 +22,14 @@ const PIECE = {
      trigger MUST be a grouped product. Tier discount is automatic in the cart
      (WooCommerce → Discount Rules → "CKDesign — Collection Tiers").
      Cloning this page for another piece is a data edit: swap these two blocks. */
-  set: { name: 'Eleusinian Mysteries', count: 'three', was: '$81', now: '$64.80', off: '20%',
-         cart: 'https://clayandkelsy.com/cart/?add-to-cart=2652' +
-               '&quantity[6410]=1&quantity[6413]=1&quantity[6415]=1' },
+  set: null,
   siblings: [
-    { name: 'Poppy', date: '1st c. BCE', price: '$27',
+    { name: 'Poppy', date: '1st c. BCE',
       thumb: '../assets/thumbs/poppy.webp?v=3',
-      url:  'https://clayandkelsy.com/eleusis-poppy/',
-      cart: 'https://clayandkelsy.com/cart/?add-to-cart=6413' },
-    { name: 'Sacred Vessel', date: '1st c. BCE', price: '$27',
+      url:  'https://clayandkelsy.com/eleusis-poppy/' },
+    { name: 'Sacred Vessel', date: '1st c. BCE',
       thumb: '../assets/thumbs/vessel.webp?v=3',
-      url:  'https://clayandkelsy.com/eleusis-sacred-vessel/',
-      cart: 'https://clayandkelsy.com/cart/?add-to-cart=6415' },
+      url:  'https://clayandkelsy.com/eleusis-sacred-vessel/' },
   ],
 };
 
@@ -149,9 +145,8 @@ if (slotEl && PHOTOS && PHOTOS.length) {
       </a>
       <div class="c-meta">
         <a class="c-name" href="${s.url}" target="_top">${s.name}</a>
-        <p class="c-sub mono">${s.date}<span class="c-pr">${s.price}</span></p>
+        <p class="c-sub mono">${s.date}</p>
       </div>
-      <a class="c-add mono" href="${s.cart}" target="_top">[ add ]</a>
     </article>`).join('');
 
   // a 2-piece room must not sit in a 3-column grid with a hole in it

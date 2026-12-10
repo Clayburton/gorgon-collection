@@ -305,5 +305,4 @@ body{ min-height:100%; overflow-x:hidden; }
 
 /* the Add pill appears only once the /designs/ cart bridge confirms itself —
    see the handshake in app.js + the companion WordPress script */
-.placard .p-add{ display:none; }
-body.cart-ready .placard .p-add{ display:flex; }
+.placard a.p-add{ text-decoration:none; }   /* Etsy link: always shown (2026-12-10) */
